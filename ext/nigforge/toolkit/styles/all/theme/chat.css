@@ -1,0 +1,48 @@
+:root {
+	--nigforge-chat-accent: var(--accent, #105289);
+	--nigforge-chat-accent-text: var(--accent-link, #fff);
+	--nigforge-chat-bg: var(--body-bg, #fff);
+	--nigforge-chat-text: var(--body-fg, #333);
+	--nigforge-chat-muted: var(--muted, #777);
+	--nigforge-chat-border: var(--border, #cadceb);
+	--nigforge-chat-soft: var(--panel-bg, #f7f7f7);
+	--nigforge-chat-radius: var(--border-radius, 8px);
+}
+.nigforge-chat { box-sizing:border-box; background:var(--nigforge-chat-bg); color:var(--nigforge-chat-text); border:1px solid var(--nigforge-chat-border); border-radius:var(--nigforge-chat-radius); box-shadow:0 1px 5px rgba(0,0,0,.12); margin:0 0 14px; overflow:hidden; font:inherit; }
+.nigforge-chat-header { display:flex; align-items:center; gap:7px; min-height:42px; padding:4px 16px; }
+.nigforge-chat-heading { display:flex; align-items:center; gap:7px; white-space:nowrap; }
+.nigforge-chat-symbol { font-size:22px; line-height:1; }
+.nigforge-chat-tabs { display:flex; gap:4px; align-items:center; overflow-x:auto; flex:1; }
+.nigforge-chat-tab { border:0; border-radius:7px; background:transparent; color:var(--nigforge-chat-text); padding:5px 9px; white-space:nowrap; cursor:pointer; font-weight:bold; }
+.nigforge-chat-tab.active { background:var(--nigforge-chat-accent); color:var(--nigforge-chat-accent-text); }
+.nigforge-chat-clear { border:0; background:transparent; color:#a00; cursor:pointer; margin-left:auto; }
+.nigforge-chat-messages { height:300px; overflow-y:auto; padding:4px 18px 8px; background:var(--nigforge-chat-soft); }
+.nigforge-chat-message { display:grid; grid-template-columns:28px 1fr; gap:9px; align-items:start; padding:6px 0; line-height:20px; }
+.nigforge-chat-avatar { width:28px; height:28px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; background:linear-gradient(135deg,#c34,#4a8); overflow:hidden; }
+.nigforge-chat-avatar img { width:100%; height:100%; object-fit:cover; }
+.nigforge-chat-line { min-width:0; }
+.nigforge-chat-user { font-weight:bold; margin-right:9px; }
+.nigforge-chat-time { color:var(--nigforge-chat-muted); font-size:.78em; margin-right:9px; white-space:nowrap; }
+.nigforge-chat-text { word-break:break-word; }
+.nigforge-chat-delete { float:right; border:0; background:transparent; color:#999; opacity:0; cursor:pointer; }
+.nigforge-chat-message:hover .nigforge-chat-delete { opacity:1; }
+.nigforge-chat-input { display:flex; align-items:center; gap:8px; padding:10px 14px; border-top:1px solid var(--nigforge-chat-border); }
+.nigforge-chat-emoji { border:0; background:transparent; font-size:20px; }
+.nigforge-chat-emoji-panel { position:absolute; z-index:30; left:45px; bottom:58px; width:230px; display:grid; grid-template-columns:repeat(8,1fr); gap:2px; padding:8px; background:var(--nigforge-chat-bg); border:1px solid var(--nigforge-chat-border); border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+.nigforge-chat-emoji-panel[hidden] { display:none; }
+.nigforge-chat-emoji-panel button { border:0; background:transparent; font-size:18px; line-height:28px; cursor:pointer; }
+.nigforge-chat-input { position:relative; }
+.nigforge-chat-composer { flex:1; position:relative; }
+.nigforge-chat-composer input { box-sizing:border-box; width:100%; height:38px; border:1px solid var(--nigforge-chat-border); border-radius:8px; padding:8px 12px; background:var(--nigforge-chat-bg); color:var(--nigforge-chat-text); }
+.nigforge-chat-send { width:38px; height:38px; border:0; border-radius:7px; background:var(--nigforge-chat-accent); color:var(--nigforge-chat-accent-text); font-size:18px; cursor:pointer; }
+.nigforge-chat-autocomplete { display:none; position:absolute; bottom:42px; left:0; min-width:180px; background:var(--nigforge-chat-bg); border:1px solid var(--nigforge-chat-border); border-radius:6px; box-shadow:0 3px 8px rgba(0,0,0,.18); z-index:20; max-height:160px; overflow:auto; }
+.nigforge-chat-autocomplete button { display:block; width:100%; border:0; background:transparent; color:var(--nigforge-chat-text); padding:6px 8px; text-align:left; }
+.nigforge-chat-login { margin:0; padding:10px 14px; text-align:center; }
+.nigforge-chat-error { color:#c00; padding:5px 14px; }
+.nigforge-chat-mention { display:inline-block; background:#dcecff; color:#175; border-radius:10px; padding:0 5px; }
+@media (max-width:700px) {
+	.nigforge-chat-header { align-items:flex-start; flex-wrap:wrap; }
+	.nigforge-chat-heading { width:100%; }
+	.nigforge-chat-tabs { order:3; width:100%; flex-basis:100%; }
+	.nigforge-chat-messages { height:260px; }
+}

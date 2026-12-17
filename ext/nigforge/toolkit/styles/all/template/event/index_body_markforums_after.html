@@ -1,0 +1,88 @@
+<aside class="nigforge-index-sidebar">
+	<!-- IF NIGFORGE_WIDGETS_STATS -->
+	<section class="nigforge-widget nigforge-community-stats">
+		<h2>Community stats</h2>
+		<div class="nigforge-stats-grid">
+			<div><strong>{NIGFORGE_STATS_MEMBERS}</strong><span>Members</span></div>
+			<div><strong>{NIGFORGE_STATS_TOPICS}</strong><span>Topics</span></div>
+			<div><strong>{NIGFORGE_STATS_POSTS}</strong><span>Posts</span></div>
+		</div>
+		<p><span>Newest member</span><span style="color:#{NIGFORGE_STATS_NEWEST_COLOUR};">{NIGFORGE_STATS_NEWEST_NAME}</span></p>
+	</section>
+	<!-- ENDIF -->
+	<!-- IF NIGFORGE_WIDGETS_TOP -->
+	<section class="nigforge-widget nigforge-top-widget">
+		<h2>Top 5</h2>
+		<div class="nigforge-top-tabs">
+			<button type="button" class="active" data-tab="posts">Posts</button>
+			<button type="button" data-tab="topics">Topics</button>
+			<button type="button" data-tab="leaderboard">Leaderboard</button>
+		</div>
+		<div class="nigforge-top-panel active" data-panel="posts">
+			<!-- BEGIN NIGFORGE_TOP_VIEWS -->
+			<a href="{NIGFORGE_TOP_VIEWS.URL}" class="nigforge-top-row"><b>{NIGFORGE_TOP_VIEWS.RANK}</b><span><strong>{NIGFORGE_TOP_VIEWS.TITLE}</strong><small>{NIGFORGE_TOP_VIEWS.PREVIEW}</small></span><em>{NIGFORGE_TOP_VIEWS.COUNT}</em></a>
+			<!-- END NIGFORGE_TOP_VIEWS -->
+		</div>
+		<div class="nigforge-top-panel" data-panel="topics">
+			<!-- BEGIN NIGFORGE_TOP_REPLIED -->
+			<a href="{NIGFORGE_TOP_REPLIED.URL}" class="nigforge-top-row"><b>{NIGFORGE_TOP_REPLIED.RANK}</b><span><strong>{NIGFORGE_TOP_REPLIED.TITLE}</strong><small>{NIGFORGE_TOP_REPLIED.PREVIEW}</small></span><em>{NIGFORGE_TOP_REPLIED.COUNT}</em></a>
+			<!-- END NIGFORGE_TOP_REPLIED -->
+		</div>
+		<div class="nigforge-top-panel" data-panel="leaderboard">
+			<!-- BEGIN NIGFORGE_TOP_LEADERBOARD -->
+			<a href="./memberlist.php?mode=viewprofile&amp;u={NIGFORGE_TOP_LEADERBOARD.USER_ID}" class="nigforge-top-row"><b>{NIGFORGE_TOP_LEADERBOARD.RANK}</b><span style="color:#{NIGFORGE_TOP_LEADERBOARD.COLOUR};">{NIGFORGE_TOP_LEADERBOARD.NAME}</span><em>{NIGFORGE_TOP_LEADERBOARD.COUNT}</em></a>
+			<!-- END NIGFORGE_TOP_LEADERBOARD -->
+		</div>
+	</section>
+	<!-- ENDIF -->
+	<!-- IF NIGFORGE_WIDGETS_POSTS -->
+	<section class="nigforge-widget">
+		<h2>Last 5 posts</h2>
+		<!-- BEGIN NIGFORGE_LAST_POSTS -->
+		<a href="{NIGFORGE_LAST_POSTS.URL}" class="nigforge-post-row">
+			<span class="nigforge-widget-avatar">
+				<!-- IF NIGFORGE_LAST_POSTS.AVATAR_URL -->
+				<img src="{NIGFORGE_LAST_POSTS.AVATAR_URL}" alt="" />
+				<!-- ELSE IF NIGFORGE_LAST_POSTS.AVATAR_HTML -->
+				{NIGFORGE_LAST_POSTS.AVATAR_HTML}
+				<!-- ELSE -->
+				<span style="background:linear-gradient(135deg,#{NIGFORGE_LAST_POSTS.COLOUR},#233d5a);">{NIGFORGE_LAST_POSTS.INITIAL}</span>
+				<!-- ENDIF -->
+			</span>
+			<span class="nigforge-post-copy">
+				<strong>{NIGFORGE_LAST_POSTS.TITLE}</strong>
+				<!-- IF NIGFORGE_LAST_POSTS.IS_REPLY --><small class="nigforge-widget-reply-context">{NIGFORGE_LAST_POSTS.REPLY_CONTEXT}</small><!-- ENDIF -->
+				<b style="color:#{NIGFORGE_LAST_POSTS.COLOUR};">{NIGFORGE_LAST_POSTS.NAME}</b>
+				<small class="nigforge-widget-post-preview">{NIGFORGE_LAST_POSTS.PREVIEW}</small>
+				<small>{NIGFORGE_LAST_POSTS.TIME}</small>
+			</span>
+		</a>
+		<!-- END NIGFORGE_LAST_POSTS -->
+	</section>
+	<!-- ENDIF -->
+	<!-- IF NIGFORGE_WIDGETS_TOPICS -->
+	<section class="nigforge-widget">
+		<h2>Last 5 topics</h2>
+		<!-- BEGIN NIGFORGE_LAST_TOPICS -->
+		<a href="{NIGFORGE_LAST_TOPICS.URL}" class="nigforge-topic-row">
+			<span class="nigforge-widget-avatar">
+				<!-- IF NIGFORGE_LAST_TOPICS.AVATAR_URL -->
+				<img src="{NIGFORGE_LAST_TOPICS.AVATAR_URL}" alt="" />
+				<!-- ELSE IF NIGFORGE_LAST_TOPICS.AVATAR_HTML -->
+				{NIGFORGE_LAST_TOPICS.AVATAR_HTML}
+				<!-- ELSE -->
+				<span style="background:linear-gradient(135deg,#{NIGFORGE_LAST_TOPICS.COLOUR},#233d5a);">{NIGFORGE_LAST_TOPICS.INITIAL}</span>
+				<!-- ENDIF -->
+			</span>
+			<span class="nigforge-topic-copy">
+				<strong>{NIGFORGE_LAST_TOPICS.TITLE}</strong>
+				<small><b style="color:#{NIGFORGE_LAST_TOPICS.COLOUR};">{NIGFORGE_LAST_TOPICS.NAME}</b> · {NIGFORGE_LAST_TOPICS.REPLIES} replies</small>
+				<small>{NIGFORGE_LAST_TOPICS.TIME}</small>
+			</span>
+		</a>
+		<!-- END NIGFORGE_LAST_TOPICS -->
+	</section>
+	<!-- ENDIF -->
+</aside>
+<!-- INCLUDEJS @nigforge_toolkit/widgets.js -->
+<!-- INCLUDECSS @nigforge_toolkit/widgets.css -->

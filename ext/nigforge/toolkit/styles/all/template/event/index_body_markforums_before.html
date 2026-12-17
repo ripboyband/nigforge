@@ -1,0 +1,22 @@
+<!-- IF NIGFORGE_CHAT_ENABLED and NIGFORGE_CHAT_CHANNELS -->
+<section class="nigforge-chat" data-channels="{NIGFORGE_CHAT_CHANNELS}" data-refresh="{NIGFORGE_CHAT_REFRESH}" data-moderator="{NIGFORGE_CHAT_MODERATOR}" data-logged-in="{NIGFORGE_CHAT_LOGGED_IN}" data-username="{S_USERNAME}" data-username-colour="{NIGFORGE_CHAT_USERNAME_COLOUR}" data-fetch="{NIGFORGE_CHAT_FETCH_URL}" data-post="{NIGFORGE_CHAT_POST_URL}" data-delete="{NIGFORGE_CHAT_DELETE_URL}" data-clear="{NIGFORGE_CHAT_CLEAR_URL}" aria-label="Chat">
+	<form class="nigforge-chat-csrf">{S_FORM_TOKEN}</form>
+	<div class="nigforge-chat-header">
+		<div class="nigforge-chat-heading"><span class="nigforge-chat-symbol">○</span><strong>Chat</strong></div>
+		<nav class="nigforge-chat-tabs" aria-label="Chat channels"></nav>
+		<!-- IF NIGFORGE_CHAT_MODERATOR --><button type="button" class="nigforge-chat-clear" title="Clear channel" aria-label="Clear channel">♜</button><!-- ENDIF -->
+	</div>
+	<div class="nigforge-chat-messages" role="log" aria-live="polite"></div>
+	<!-- IF NIGFORGE_CHAT_LOGGED_IN -->
+	<form class="nigforge-chat-input">
+		<button type="button" class="nigforge-chat-emoji" title="Emoji">☺</button>
+		<div class="nigforge-chat-composer"><input name="message" autocomplete="off" placeholder="Write a message… use @name to mention" /><div class="nigforge-chat-autocomplete"></div></div>
+		<button type="submit" class="nigforge-chat-send" title="Send" aria-label="Send">➤</button>
+	</form>
+	<!-- ELSE -->
+	<p class="nigforge-chat-login">Please log in to post.</p>
+	<!-- ENDIF -->
+</section>
+<!-- INCLUDEJS @nigforge_toolkit/chat.js -->
+<!-- INCLUDECSS @nigforge_toolkit/chat.css -->
+<!-- ENDIF -->

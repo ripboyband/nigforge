@@ -1,0 +1,156 @@
+.nigforge-profile { border:1px solid var(--nigforge-chat-border,#cadceb); border-radius:var(--nigforge-chat-radius,8px); overflow:hidden; background:var(--nigforge-chat-bg,#fff); box-shadow:0 2px 12px rgba(0,0,0,.08); margin-bottom:16px; }
+.nigforge-profile-cover { height:300px; background:linear-gradient(135deg,#1f4f78,#79a9cf); position:relative; }
+.nigforge-profile-cover img { width:100%; height:100%; object-fit:cover; }
+.nigforge-profile-cover-actions { position:absolute; right:18px; top:18px; display:flex; align-items:center; gap:8px; }
+.nigforge-profile-cover-actions button, .nigforge-profile-edit-banner { border:0; border-radius:5px; padding:8px 12px; background:rgba(0,0,0,.72); color:#fff; cursor:pointer; text-decoration:none; font-weight:bold; }
+.nigforge-profile-cover-actions button:hover, .nigforge-profile-edit-banner:hover { background:rgba(0,0,0,.88); color:#fff; }
+.nigforge-profile-summary { display:flex; align-items:flex-end; gap:14px; padding:0 24px 8px; margin-top:-58px; position:relative; min-height:116px; }
+.nigforge-profile-avatar { width:116px; height:116px; border:4px solid var(--nigforge-chat-bg,#fff); border-radius:50%; overflow:visible; background:#ddd; flex:none; position:relative; }
+.nigforge-profile-avatar > img,
+.nigforge-profile-avatar > .nigforge-profile-avatar-fallback,
+.nigforge-profile-avatar > [class*="avatar"] { border-radius:50%; }
+.nigforge-profile-avatar img { clip-path:circle(50%); }
+.nigforge-profile-avatar img { width:100%; height:100%; object-fit:cover; }
+.nigforge-profile-avatar-camera { position:absolute; right:-8px; bottom:-8px; z-index:5; width:38px; height:38px; border:3px solid var(--nigforge-chat-bg,#fff); border-radius:50%; background:#1d3557; color:#fff; cursor:pointer; font-size:16px; line-height:1; box-shadow:0 3px 10px rgba(0,0,0,.28); }
+.nigforge-profile-repositioning { cursor:grab; touch-action:none; }
+.nigforge-profile-repositioning:active { cursor:grabbing; }
+.nigforge-profile-modal-open { overflow:hidden; }
+.nigforge-profile-modal { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(10,20,30,.72); backdrop-filter:blur(6px); }
+.nigforge-profile-modal[hidden] { display:none; }
+.nigforge-profile-modal-window { width:min(560px,100%); border-radius:14px; overflow:hidden; background:var(--nigforge-chat-bg,#fff); color:var(--nigforge-chat-text,#333); box-shadow:0 18px 60px rgba(0,0,0,.35); }
+.nigforge-profile-modal-window header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--nigforge-chat-border,#cadceb); }
+.nigforge-profile-modal-window h2 { margin:0; font-size:1.25em; }
+.nigforge-profile-modal-close { border:0; background:transparent; color:inherit; font-size:26px; line-height:1; cursor:pointer; }
+.nigforge-profile-modal-preview { position:relative; margin:20px auto 12px; background:#d9dde2; overflow:hidden; cursor:grab; touch-action:none; user-select:none; }
+.nigforge-profile-modal-preview:active { cursor:grabbing; }
+.nigforge-profile-modal-preview img { width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.nigforge-profile-modal-avatar { width:260px; height:260px; border-radius:50%; }
+.nigforge-profile-modal-cover {
+	width:calc(100% - 40px);
+	height:300px;
+	aspect-ratio:4 / 1;
+	max-height:300px;
+	border-radius:10px;
+}
+.nigforge-profile-modal-preview span { display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:90px; font-weight:bold; color:#fff; background:linear-gradient(135deg,#6b4b24,#aa7a42); }
+.nigforge-profile-modal-preview span[hidden] { display:none; }
+.nigforge-profile-modal-help { margin:0 20px 16px; text-align:center; color:var(--nigforge-chat-muted,#777); }
+.nigforge-profile-modal-actions { display:flex; justify-content:flex-end; gap:10px; padding:16px 20px; border-top:1px solid var(--nigforge-chat-border,#cadceb); }
+.nigforge-profile-modal-actions button { border:0; border-radius:6px; padding:9px 16px; cursor:pointer; font-weight:bold; }
+.nigforge-profile-modal-choose { background:var(--nigforge-chat-soft,#eee); color:var(--nigforge-chat-text,#333); }
+.nigforge-profile-modal-save { background:var(--nigforge-chat-accent,#105289); color:#fff; }
+.nigforge-profile-modal-save:disabled { opacity:.65; cursor:wait; }
+.nigforge-profile-avatar-fallback { display:flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:54px; font-weight:bold; color:#fff; background:#6b4b24; }
+.nigforge-profile-identity { align-self:flex-end; margin-bottom:8px; }
+.nigforge-profile-summary h1 { margin:0; }
+.nigforge-profile-role { margin:3px 0 0; font-weight:bold; color:var(--nigforge-chat-text,#333); }
+.nigforge-profile-meta { margin:3px 0 0; color:var(--nigforge-chat-muted,#777); }
+.nigforge-profile-actions { margin-left:auto; align-self:center; }
+.nigforge-profile-actions a { text-decoration:none; }
+.nigforge-profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:8px 24px 18px; }
+.nigforge-profile-grid section, .nigforge-profile-media-editor { border:1px solid var(--nigforge-chat-border,#cadceb); border-radius:8px; padding:16px; }
+.nigforge-profile-grid dl { display:flex; justify-content:space-between; border-bottom:1px solid rgba(128,128,128,.18); padding:6px 0; }
+.nigforge-profile-grid dt { font-weight:bold; }
+.nigforge-profile-activity { margin:0 18px 18px; border:0; border-top:1px solid var(--nigforge-chat-border,#cadceb); border-radius:0; overflow:hidden; }
+.nigforge-profile-activity-tabs { display:flex; gap:6px; padding:6px 12px 0; margin-bottom:8px; border-bottom:1px solid var(--nigforge-chat-border,#cadceb); }
+.nigforge-profile-activity-tabs button { border:0; border-bottom:3px solid transparent; background:transparent; color:var(--nigforge-chat-text,#333); padding:8px 12px; font-weight:bold; cursor:pointer; }
+.nigforge-profile-activity-tabs button.active { border-bottom-color:var(--nigforge-chat-accent,#105289); color:var(--nigforge-chat-accent,#105289); }
+.nigforge-profile-activity-list { max-height:520px; overflow-y:auto; }
+.nigforge-profile-activity-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:14px 16px; border-bottom:1px solid rgba(128,128,128,.16); }
+.nigforge-profile-activity-item a { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:bold; color:var(--nigforge-chat-accent,#105289); }
+.nigforge-profile-activity-item time { color:var(--nigforge-chat-muted,#777); font-size:.85em; }
+.nigforge-profile-activity-item p { grid-column:1/-1; margin:4px 0 0; line-height:1.45; overflow-wrap:anywhere; }
+.nigforge-profile-activity-loading, .nigforge-profile-activity-empty { margin:0; padding:18px; text-align:center; color:var(--nigforge-chat-muted,#777); }
+.nigforge-profile-activity-more { display:block; margin:12px auto; border:0; border-radius:6px; padding:8px 14px; background:var(--nigforge-chat-accent,#105289); color:#fff; cursor:pointer; }
+.nigforge-profile-activity-more[hidden] { display:none; }
+.nigforge-profile-social { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.nigforge-profile-social a { padding:7px 11px; border-radius:999px; background:var(--nigforge-chat-soft,#eef3f7); color:var(--nigforge-chat-accent,#105289); text-decoration:none; font-weight:bold; }
+.nigforge-profile-signature { margin-top:16px; padding-top:12px; border-top:1px solid rgba(128,128,128,.18); overflow-wrap:anywhere; }
+.nigforge-profile-signature strong { display:block; margin-bottom:8px; }
+.nigforge-profile-media-editor { margin:0 24px 24px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.nigforge-profile-media-editor h2 { grid-column:1/-1; }
+.nigforge-profile-media-form label, .nigforge-profile-reposition label { display:block; margin-bottom:8px; }
+.nigforge-profile-reposition { grid-column:1/-1; }
+@media (max-width:700px) { .nigforge-profile-cover { height:220px; } .nigforge-profile-summary { padding:0 14px 6px; } .nigforge-profile-avatar { width:92px; height:92px; } .nigforge-profile-grid { grid-template-columns:1fr; padding:6px 14px 14px; } .nigforge-profile-media-editor { margin:0 14px 14px; grid-template-columns:1fr; } .nigforge-profile-activity { margin:0 14px 14px; } }
+.nigforge-custom-profile-enabled h2.memberlist-title,
+.nigforge-custom-profile-enabled form#viewprofile { display:none; }
+.nigforge-profile-modern {
+	border:1px solid var(--nigforge-chat-border,#cadceb);
+	border-radius:10px;
+	background:var(--nigforge-chat-bg,#fff);
+	color:var(--nigforge-chat-text,#333);
+	box-shadow:0 2px 10px rgba(0,0,0,.16);
+	overflow:hidden;
+}
+.nigforge-profile-modern .nigforge-profile-role { color:var(--nigforge-chat-text,#536482); }
+.nigforge-profile-modern .nigforge-profile-meta { color:var(--nigforge-chat-muted,#777); }
+.nigforge-profile-modern .nigforge-profile-cover { height:220px; }
+.nigforge-profile-modern .nigforge-profile-summary {
+	min-height:105px;
+	margin-top:-52px;
+	align-items:center;
+	padding:0 22px 10px;
+}
+.nigforge-profile-modern .nigforge-profile-avatar { width:112px; height:112px; }
+.nigforge-profile-modern .nigforge-profile-identity { align-self:flex-end; margin:0 0 8px; }
+.nigforge-profile-modern .nigforge-profile-actions { margin-left:auto; align-self:flex-end; margin-bottom:8px; display:flex; gap:8px; }
+.nigforge-profile-friend-button,
+.nigforge-profile-pm-button {
+	display:inline-flex;
+	align-items:center;
+	gap:5px;
+	border:1px solid var(--nigforge-chat-border,#cadceb);
+	border-radius:7px;
+	padding:8px 12px;
+	background:var(--nigforge-chat-soft,#eef3f7);
+	color:var(--nigforge-chat-text,#536482);
+	text-decoration:none;
+	font-weight:bold;
+}
+.nigforge-profile-post-count { padding:0 22px 12px; }
+.nigforge-profile-post-count strong,
+.nigforge-profile-post-count span { display:block; }
+.nigforge-profile-post-count strong { font-size:1.25em; }
+.nigforge-profile-post-count span { color:var(--nigforge-chat-muted,#777); font-size:.9em; }
+.nigforge-profile-tabs { display:flex; align-items:center; height:46px; border-bottom:1px solid var(--nigforge-chat-border,#cadceb); padding:0 22px; }
+.nigforge-profile-tabs { border-bottom:1px solid var(--nigforge-chat-border,#cadceb); }
+.nigforge-profile-tabs button,
+.nigforge-profile-tabs a { border:0; border-bottom:3px solid transparent; background:transparent; color:var(--nigforge-chat-text,#536482); text-decoration:none; padding:12px 10px 9px; font-weight:bold; }
+.nigforge-profile-tabs button.active { border-bottom-color:var(--nigforge-chat-accent,#4b72a8); }
+.nigforge-profile-tabs a { margin-left:auto; }
+.nigforge-profile-modern .nigforge-profile-grid {
+	grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
+	gap:10px;
+	padding:8px 18px 8px;
+}
+.nigforge-profile-modern .nigforge-profile-grid section,
+.nigforge-profile-active-grid section {
+	border:1px solid var(--nigforge-chat-border,#cadceb);
+	border-radius:8px;
+	background:var(--nigforge-chat-bg,#fff);
+}
+.nigforge-profile-modern .nigforge-profile-grid dl { display:grid; grid-template-columns:1fr auto; min-height:25px; margin:0; border:0; align-items:center; }
+.nigforge-profile-modern .nigforge-profile-grid section { padding:10px 14px 12px; }
+.nigforge-profile-modern .nigforge-profile-grid section h2,
+.nigforge-profile-active-grid section h2 { margin:0 0 6px; }
+.nigforge-profile-modern [data-profile-panel="overview"][hidden] { display:none; }
+.nigforge-profile-modern [data-profile-panel="activity"][hidden] { display:none; }
+.nigforge-profile-modern .nigforge-profile-grid dd { margin:0; text-align:right; color:var(--nigforge-chat-muted,#777); }
+.nigforge-profile-active-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 18px 12px; }
+.nigforge-profile-active-grid section { padding:14px 16px; }
+.nigforge-profile-active-grid h2 { margin:0 0 12px; font-size:1em; }
+.nigforge-profile-active-grid p { margin:0 0 4px; }
+.nigforge-profile-active-grid small { color:var(--nigforge-chat-muted,#777); }
+@media (max-width:900px) {
+	.nigforge-profile-modern .nigforge-profile-grid,
+	.nigforge-profile-active-grid { grid-template-columns:1fr; }
+	.nigforge-profile-modern .nigforge-profile-summary { align-items:flex-end; }
+}
+@media (max-width:700px) {
+	.nigforge-profile-modern .nigforge-profile-cover { height:180px; }
+	.nigforge-profile-modal-cover { height:180px; aspect-ratio:4 / 1; max-height:180px; }
+	.nigforge-profile-modern .nigforge-profile-summary { flex-wrap:wrap; gap:8px; }
+	.nigforge-profile-modern .nigforge-profile-avatar { width:92px; height:92px; }
+	.nigforge-profile-modern .nigforge-profile-actions { width:100%; margin-left:0; }
+	.nigforge-profile-tabs { overflow-x:auto; }
+}

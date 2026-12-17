@@ -1,0 +1,27 @@
+<?php
+if (!defined('IN_PHPBB')) exit;
+$lang = array_merge($lang, [
+	'ACP_NIGFORGE_TOOLKIT' => 'Nigforge Toolkit',
+	'ACP_NIGFORGE_TOOLKIT_SETTINGS' => 'Nigforge Toolkit',
+	'NIGFORGE_TOOLKIT_DESCRIPTION' => 'Theme-agnostic settings: index chat, sidebar widgets and profile avatar/cover uploads. Styles the active board theme via CSS variables.',
+	'NIGFORGE_CHAT' => 'Chat',
+	'NIGFORGE_CHAT_ENABLED' => 'Enable the chat:',
+	'NIGFORGE_CHAT_GUESTS' => 'Guests can read the General channel:',
+	'NIGFORGE_CHAT_LOAD' => 'Messages loaded per channel:',
+	'NIGFORGE_CHAT_FLOOD' => 'Seconds between two messages:',
+	'NIGFORGE_CHAT_FLOOD_HINT' => 'Moderators and administrators are not limited.',
+	'NIGFORGE_CHAT_REFRESH' => 'Refresh interval (seconds):',
+	'NIGFORGE_WIDGETS' => 'Index widgets',
+	'NIGFORGE_WIDGETS_TOP' => 'Show "Top" (most viewed, most replied, leaderboard):',
+	'NIGFORGE_WIDGETS_POSTS' => 'Show "Last posts":',
+	'NIGFORGE_WIDGETS_TOPICS' => 'Show "Last topics":',
+	'NIGFORGE_WIDGETS_ITEMS' => 'Items per widget:',
+	'NIGFORGE_WIDGETS_STATS' => 'Show "Community Stats":',
+	'NIGFORGE_PROFILE_MEDIA' => 'Profile media',
+	'NIGFORGE_PROFILE_ENABLED' => 'Enable custom profile:',
+	'NIGFORGE_PROFILE_AVATAR' => 'Allow avatar upload and reposition from the profile:',
+	'NIGFORGE_PROFILE_COVER' => 'Allow profile cover upload and reposition:',
+	'NIGFORGE_MEDIA_SIZE' => 'Maximum image size (MB):',
+	'NIGFORGE_INVALID_INTEGER' => 'The value for %s must be an integer.',
+	'NIGFORGE_INVALID_RANGE' => 'The value for %s is outside the allowed range.',
+]);

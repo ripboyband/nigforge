@@ -1,0 +1,33 @@
+nigforge_toolkit_chat_fetch:
+    path: /nigforge/chat/fetch
+    defaults: { _controller: nigforge.toolkit.controller.chat:fetch }
+
+nigforge_toolkit_chat_post:
+    path: /nigforge/chat/post
+    defaults: { _controller: nigforge.toolkit.controller.chat:post }
+    methods: [POST]
+
+nigforge_toolkit_chat_delete:
+    path: /nigforge/chat/delete
+    defaults: { _controller: nigforge.toolkit.controller.chat:delete }
+    methods: [POST]
+
+nigforge_toolkit_chat_clear:
+    path: /nigforge/chat/clear
+    defaults: { _controller: nigforge.toolkit.controller.chat:clear }
+    methods: [POST]
+
+nigforge_toolkit_profile:
+    path: /nigforge/profile/{user_id}
+    defaults: { _controller: nigforge.toolkit.controller.profile:show }
+    requirements: { user_id: \d+ }
+
+nigforge_toolkit_profile_media:
+    path: /nigforge/profile/media
+    defaults: { _controller: nigforge.toolkit.controller.profile:media }
+    methods: [POST]
+
+nigforge_toolkit_profile_activity:
+    path: /nigforge/profile/{user_id}/activity
+    defaults: { _controller: nigforge.toolkit.controller.profile:activity }
+    requirements: { user_id: \d+ }

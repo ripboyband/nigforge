@@ -1,0 +1,45 @@
+services:
+    nigforge.toolkit.controller.profile:
+        class: nigforge\toolkit\controller\profile
+        arguments:
+            - '@config'
+            - '@dbal.conn'
+            - '@request'
+            - '@user'
+            - '@auth'
+            - '@language'
+            - '@controller.helper'
+            - '@template'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+            - '%core.table_prefix%'
+
+    nigforge.toolkit.controller.chat:
+        class: nigforge\toolkit\controller\chat
+        arguments:
+            - '@config'
+            - '@dbal.conn'
+            - '@request'
+            - '@template'
+            - '@user'
+            - '@auth'
+            - '@language'
+            - '@dispatcher'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+            - '%core.table_prefix%'
+    nigforge.toolkit.listener:
+        class: nigforge\toolkit\event\listener
+        arguments:
+            - '@config'
+            - '@template'
+            - '@user'
+            - '@auth'
+            - '@language'
+            - '@dbal.conn'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+            - '%core.table_prefix%'
+            - '@controller.helper'
+        tags:
+            - { name: event.listener }

@@ -1,0 +1,30 @@
+<!-- INCLUDE overall_header.html -->
+<h1>{L_ACP_NIGFORGE_TOOLKIT_SETTINGS}</h1>
+<p>{L_NIGFORGE_TOOLKIT_DESCRIPTION}</p>
+<form id="acp_nigforge_toolkit" method="post" action="{U_ACTION}">
+	<fieldset>
+		<legend>{L_NIGFORGE_CHAT}</legend>
+		<dl><dt><label>{L_NIGFORGE_CHAT_ENABLED}</label></dt><dd><label><input type="radio" name="nigforge_chat_enabled" value="1"<!-- IF NIGFORGE_CHAT_ENABLED --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_chat_enabled" value="0"<!-- IF not NIGFORGE_CHAT_ENABLED --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label>{L_NIGFORGE_CHAT_GUESTS}</label></dt><dd><label><input type="radio" name="nigforge_chat_guests" value="1"<!-- IF NIGFORGE_CHAT_GUESTS --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_chat_guests" value="0"<!-- IF not NIGFORGE_CHAT_GUESTS --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label for="nigforge_chat_load">{L_NIGFORGE_CHAT_LOAD}</label></dt><dd><input id="nigforge_chat_load" type="number" min="1" max="500" name="nigforge_chat_load" value="{NIGFORGE_CHAT_LOAD}" /></dd></dl>
+		<dl><dt><label for="nigforge_chat_flood">{L_NIGFORGE_CHAT_FLOOD}</label></dt><dd><input id="nigforge_chat_flood" type="number" min="0" max="3600" name="nigforge_chat_flood" value="{NIGFORGE_CHAT_FLOOD}" /><br /><span>{L_NIGFORGE_CHAT_FLOOD_HINT}</span></dd></dl>
+		<dl><dt><label for="nigforge_chat_refresh">{L_NIGFORGE_CHAT_REFRESH}</label></dt><dd><input id="nigforge_chat_refresh" type="number" min="1" max="300" name="nigforge_chat_refresh" value="{NIGFORGE_CHAT_REFRESH}" /></dd></dl>
+	</fieldset>
+	<fieldset>
+		<legend>{L_NIGFORGE_WIDGETS}</legend>
+		<dl><dt><label>{L_NIGFORGE_WIDGETS_STATS}</label></dt><dd><label><input type="radio" name="nigforge_widgets_stats" value="1"<!-- IF NIGFORGE_WIDGETS_STATS --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_widgets_stats" value="0"<!-- IF not NIGFORGE_WIDGETS_STATS --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label>{L_NIGFORGE_WIDGETS_TOP}</label></dt><dd><label><input type="radio" name="nigforge_widgets_top" value="1"<!-- IF NIGFORGE_WIDGETS_TOP --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_widgets_top" value="0"<!-- IF not NIGFORGE_WIDGETS_TOP --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label>{L_NIGFORGE_WIDGETS_POSTS}</label></dt><dd><label><input type="radio" name="nigforge_widgets_posts" value="1"<!-- IF NIGFORGE_WIDGETS_POSTS --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_widgets_posts" value="0"<!-- IF not NIGFORGE_WIDGETS_POSTS --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label>{L_NIGFORGE_WIDGETS_TOPICS}</label></dt><dd><label><input type="radio" name="nigforge_widgets_topics" value="1"<!-- IF NIGFORGE_WIDGETS_TOPICS --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_widgets_topics" value="0"<!-- IF not NIGFORGE_WIDGETS_TOPICS --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label for="nigforge_widgets_items">{L_NIGFORGE_WIDGETS_ITEMS}</label></dt><dd><input id="nigforge_widgets_items" type="number" min="1" max="50" name="nigforge_widgets_items" value="{NIGFORGE_WIDGETS_ITEMS}" /></dd></dl>
+	</fieldset>
+	<fieldset>
+		<legend>{L_NIGFORGE_PROFILE_MEDIA}</legend>
+		<dl><dt><label>{L_NIGFORGE_PROFILE_ENABLED}</label></dt><dd><label><input type="radio" name="nigforge_profile_enabled" value="1"<!-- IF NIGFORGE_PROFILE_ENABLED --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_profile_enabled" value="0"<!-- IF not NIGFORGE_PROFILE_ENABLED --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label>{L_NIGFORGE_PROFILE_AVATAR}</label></dt><dd><label><input type="radio" name="nigforge_profile_avatar" value="1"<!-- IF NIGFORGE_PROFILE_AVATAR --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_profile_avatar" value="0"<!-- IF not NIGFORGE_PROFILE_AVATAR --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label>{L_NIGFORGE_PROFILE_COVER}</label></dt><dd><label><input type="radio" name="nigforge_profile_cover" value="1"<!-- IF NIGFORGE_PROFILE_COVER --> checked="checked"<!-- ENDIF --> /> {L_YES}</label> <label><input type="radio" name="nigforge_profile_cover" value="0"<!-- IF not NIGFORGE_PROFILE_COVER --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd></dl>
+		<dl><dt><label for="nigforge_media_size">{L_NIGFORGE_MEDIA_SIZE}</label></dt><dd><input id="nigforge_media_size" type="number" min="1" max="100" name="nigforge_media_size" value="{NIGFORGE_MEDIA_SIZE}" /></dd></dl>
+	</fieldset>
+	<p class="submit-buttons"><input class="button1" type="submit" name="submit" value="{L_SUBMIT}" /> <input class="button2" type="reset" value="{L_RESET}" />{S_FORM_TOKEN}</p>
+</form>
+<!-- INCLUDE overall_footer.html -->

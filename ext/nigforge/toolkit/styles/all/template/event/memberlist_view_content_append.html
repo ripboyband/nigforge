@@ -1,0 +1,116 @@
+<!-- IF S_NIGFORGE_PROFILE -->
+<div class="nigforge-profile nigforge-profile-modern" data-media-url="{NIGFORGE_PROFILE_MEDIA_URL}" data-media-base="{NIGFORGE_PROFILE_MEDIA_BASE}" data-user-id="{NIGFORGE_PROFILE_ID}">
+	<div class="nigforge-profile-cover">
+		<!-- IF NIGFORGE_PROFILE_COVER_URL -->
+		<img src="{NIGFORGE_PROFILE_COVER_URL}" style="object-position:{NIGFORGE_PROFILE_COVER_X}% {NIGFORGE_PROFILE_COVER_Y}%;" alt="" />
+		<!-- ENDIF -->
+		<!-- IF NIGFORGE_PROFILE_IS_SELF -->
+		<div class="nigforge-profile-cover-actions">
+			<!-- IF NIGFORGE_PROFILE_COVER_ENABLED --><button type="button" class="nigforge-profile-change-cover">Change cover</button><!-- ENDIF -->
+			<a class="nigforge-profile-edit-banner" href="{NIGFORGE_PROFILE_EDIT_URL}">Edit profile</a>
+		</div>
+		<!-- ENDIF -->
+	</div>
+	<div class="nigforge-profile-summary">
+		<div class="nigforge-profile-avatar">
+			<!-- IF NIGFORGE_PROFILE_AVATAR_URL -->
+			<img src="{NIGFORGE_PROFILE_AVATAR_URL}" style="object-position:{NIGFORGE_PROFILE_AVATAR_X}% {NIGFORGE_PROFILE_AVATAR_Y}%;" alt="" />
+			<!-- ELSE -->
+			<!-- IF NIGFORGE_PROFILE_AVATAR_HTML -->{NIGFORGE_PROFILE_AVATAR_HTML}<!-- ELSE --><span class="nigforge-profile-avatar-fallback">{NIGFORGE_PROFILE_USERNAME}</span><!-- ENDIF -->
+			<!-- ENDIF -->
+			<!-- IF NIGFORGE_PROFILE_IS_SELF -->
+			<!-- IF NIGFORGE_PROFILE_AVATAR_ENABLED --><button type="button" class="nigforge-profile-avatar-camera" aria-label="Change avatar" title="Change avatar">+</button><!-- ENDIF -->
+			<!-- ENDIF -->
+		</div>
+		<div class="nigforge-profile-identity">
+			<h1 style="color:#{NIGFORGE_PROFILE_COLOUR};">{NIGFORGE_PROFILE_USERNAME}</h1>
+			<!-- IF NIGFORGE_PROFILE_ROLE --><p class="nigforge-profile-role">{NIGFORGE_PROFILE_ROLE}</p><!-- ENDIF -->
+			<p class="nigforge-profile-meta">
+				<span>{L_JOINED}{L_COLON} {NIGFORGE_PROFILE_JOINED}</span>
+				<span>{L_LAST_ACTIVE}{L_COLON} {NIGFORGE_PROFILE_LAST_ACTIVE}</span>
+			</p>
+		</div>
+		<div class="nigforge-profile-actions">
+			<!-- IF NIGFORGE_PROFILE_FRIEND_URL -->
+				<!-- IF NIGFORGE_PROFILE_IS_FRIEND -->
+				<a class="nigforge-profile-friend-button" href="{NIGFORGE_PROFILE_FRIEND_URL}">{L_REMOVE_FRIEND}</a>
+				<!-- ELSE -->
+				<a class="nigforge-profile-friend-button" href="{NIGFORGE_PROFILE_FRIEND_URL}"><span>♙</span> {L_ADD_FRIEND}</a>
+				<!-- ENDIF -->
+			<!-- ENDIF -->
+			<!-- IF NIGFORGE_PROFILE_PM_URL --><a class="nigforge-profile-pm-button" href="{NIGFORGE_PROFILE_PM_URL}">{L_SEND_PRIVATE_MESSAGE}</a><!-- ENDIF -->
+		</div>
+	</div>
+
+	<nav class="nigforge-profile-tabs" aria-label="{L_OVERVIEW}">
+		<button type="button" class="active" data-profile-tab="overview">Overview</button>
+		<button type="button" data-profile-tab="activity">Activity</button>
+	</nav>
+
+	<div class="nigforge-profile-grid" data-profile-panel="overview">
+		<section>
+			<h2>User statistics</h2>
+			<dl><dt>{L_JOINED}</dt><dd>{NIGFORGE_PROFILE_JOINED}</dd></dl>
+			<dl><dt>{L_LAST_ACTIVE}</dt><dd>{NIGFORGE_PROFILE_LAST_ACTIVE}</dd></dl>
+			<dl><dt>{L_TOTAL_POSTS}</dt><dd>{NIGFORGE_PROFILE_POSTS}</dd></dl>
+			<dl><dt>Posts per day</dt><dd>{NIGFORGE_PROFILE_POSTS_PER_DAY}</dd></dl>
+			<dl><dt>{L_WARNINGS}</dt><dd>{NIGFORGE_PROFILE_WARNINGS}</dd></dl>
+		</section>
+		<section>
+			<h2>About</h2>
+			<dl><dt>Group</dt><dd style="color:#{NIGFORGE_PROFILE_COLOUR};">{NIGFORGE_PROFILE_GROUP}</dd></dl>
+			<!-- BEGIN nigforge_profile_fields -->
+			<dl>
+				<dt>{nigforge_profile_fields.NAME}</dt>
+				<dd>
+					<!-- IF nigforge_profile_fields.CONTACT_URL -->
+					<a href="{nigforge_profile_fields.CONTACT_URL}" rel="nofollow noopener" target="_blank">{nigforge_profile_fields.VALUE}</a>
+					<!-- ELSE -->
+					{nigforge_profile_fields.VALUE}
+					<!-- ENDIF -->
+				</dd>
+			</dl>
+			<!-- END nigforge_profile_fields -->
+			<!-- IF NIGFORGE_PROFILE_SIGNATURE --><div class="nigforge-profile-signature"><strong>{L_SIGNATURE}</strong>{NIGFORGE_PROFILE_SIGNATURE}</div><!-- ENDIF -->
+		</section>
+	</div>
+	<div class="nigforge-profile-active-grid" data-profile-panel="overview">
+		<section>
+			<h2>Most active forum</h2>
+			<!-- IF NIGFORGE_PROFILE_ACTIVE_FORUM -->
+			<p><strong>{NIGFORGE_PROFILE_ACTIVE_FORUM}</strong></p>
+			<small>{NIGFORGE_PROFILE_ACTIVE_FORUM_POSTS} posts · {NIGFORGE_PROFILE_ACTIVE_FORUM_PCT}%</small>
+			<!-- ELSE -->
+			<small>-</small>
+			<!-- ENDIF -->
+		</section>
+		<section>
+			<h2>Most active topic</h2>
+			<!-- IF NIGFORGE_PROFILE_ACTIVE_TOPIC -->
+			<p><strong>{NIGFORGE_PROFILE_ACTIVE_TOPIC}</strong></p>
+			<small>{NIGFORGE_PROFILE_ACTIVE_TOPIC_POSTS} posts · {NIGFORGE_PROFILE_ACTIVE_TOPIC_PCT}%</small>
+			<!-- ELSE -->
+			<small>-</small>
+			<!-- ENDIF -->
+		</section>
+	</div>
+	<section class="nigforge-profile-activity" data-profile-panel="activity" data-url="{NIGFORGE_PROFILE_ACTIVITY_URL}" hidden>
+		<div class="nigforge-profile-activity-tabs" role="tablist">
+			<button type="button" class="active" data-type="posts" role="tab">Posts</button>
+			<button type="button" data-type="replies" role="tab">Replies</button>
+		</div>
+		<div class="nigforge-profile-activity-list" aria-live="polite"></div>
+		<button type="button" class="nigforge-profile-activity-more" hidden>Load more</button>
+	</section>
+	<!-- IF NIGFORGE_PROFILE_IS_SELF -->
+	<!-- IF NIGFORGE_PROFILE_AVATAR_ENABLED -->
+	<form class="nigforge-profile-media-form nigforge-profile-csrf" data-type="avatar" enctype="multipart/form-data">{S_FORM_TOKEN}<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif" hidden /></form>
+	<!-- ENDIF -->
+	<!-- IF NIGFORGE_PROFILE_COVER_ENABLED -->
+	<form class="nigforge-profile-media-form nigforge-profile-csrf" data-type="cover" enctype="multipart/form-data">{S_FORM_TOKEN}<input type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/gif" hidden /></form>
+	<!-- ENDIF -->
+	<!-- ENDIF -->
+</div>
+<!-- INCLUDEJS @nigforge_toolkit/profile.js -->
+<!-- INCLUDECSS @nigforge_toolkit/profile.css -->
+<!-- ENDIF -->

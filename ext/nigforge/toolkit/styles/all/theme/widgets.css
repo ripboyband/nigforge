@@ -1,0 +1,41 @@
+.nigforge-index-layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; align-items:start; gap:16px; width:100%; }
+.nigforge-index-forums { grid-column:1; grid-row:1; min-width:0; }
+.nigforge-index-sidebar { grid-column:2; grid-row:1; width:100%; margin:0; }
+.nigforge-index-forums > .forabg,
+.nigforge-index-forums > .forumbg { width:100%; margin-left:0; margin-right:0; }
+.nigforge-widget { border:1px solid var(--nigforge-chat-border,#cadceb); border-radius:8px; background:var(--nigforge-chat-bg,#fff); box-shadow:0 2px 8px rgba(0,0,0,.08); margin:0 0 12px; padding:12px; overflow:hidden; }
+.nigforge-widget h2 { margin:0 0 10px; font-size:1.15em; }
+.nigforge-stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.nigforge-stats-grid div { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:74px; border-radius:7px; background:var(--nigforge-chat-soft,#eef3f7); }
+.nigforge-stats-grid strong { font-size:1.8em; line-height:1; }
+.nigforge-stats-grid span { margin-top:6px; }
+.nigforge-community-stats p { display:flex; justify-content:space-between; margin:10px 2px 0; color:var(--nigforge-chat-muted,#777); }
+.nigforge-top-tabs { display:flex; gap:4px; margin:-2px 0 8px; }
+.nigforge-top-tabs button { flex:1; border:0; border-radius:6px; padding:7px 4px; background:var(--nigforge-chat-soft,#eef3f7); color:var(--nigforge-chat-text,#333); cursor:pointer; }
+.nigforge-top-tabs button.active { background:var(--nigforge-chat-accent,#105289); color:#fff; }
+.nigforge-top-panel { display:none; }
+.nigforge-top-panel.active { display:block; }
+.nigforge-top-row { display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:8px; align-items:center; min-height:46px; color:inherit; text-decoration:none; border-bottom:1px solid rgba(128,128,128,.12); }
+.nigforge-top-row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nigforge-top-row span strong,
+.nigforge-top-row span small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nigforge-top-row span small { color:var(--nigforge-chat-muted,#777); margin-top:2px; font-size:.78em; }
+.nigforge-top-row em { font-style:normal; color:var(--nigforge-chat-muted,#777); }
+.nigforge-post-row, .nigforge-topic-row { display:grid; grid-template-columns:44px minmax(0,1fr); gap:10px; align-items:center; color:inherit; text-decoration:none; border-bottom:1px solid rgba(128,128,128,.12); padding:7px 2px; min-height:52px; }
+.nigforge-widget-avatar { width:44px; height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:19px; font-weight:bold; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.16); }
+.nigforge-widget-avatar img { width:44px; height:44px; object-fit:cover; border-radius:8px; }
+.nigforge-widget-avatar > span { width:44px; height:44px; display:flex; align-items:center; justify-content:center; }
+.nigforge-post-copy, .nigforge-topic-copy { display:flex; flex-direction:column; min-width:0; line-height:1.18; }
+.nigforge-post-row strong, .nigforge-topic-row strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:1.02em; }
+.nigforge-post-row b, .nigforge-topic-row b { font-size:.82em; margin-top:2px; }
+.nigforge-post-row small, .nigforge-topic-row small { color:var(--nigforge-chat-muted,#777); margin-top:2px; font-size:.78em; }
+.nigforge-widget-reply-context { color:var(--nigforge-chat-accent,#105289); font-weight:bold; }
+.nigforge-widget-post-preview { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:900px) {
+	.nigforge-index-layout { grid-template-columns:minmax(0,1fr) 280px; }
+}
+@media (max-width:700px) {
+	.nigforge-index-layout { grid-template-columns:1fr; }
+	.nigforge-index-forums { grid-column:1; grid-row:2; }
+	.nigforge-index-sidebar { grid-column:1; grid-row:1; width:100%; }
+}
